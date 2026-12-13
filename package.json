@@ -1,0 +1,24 @@
+{
+  "name": "decision-context",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^24.22.1" },
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --platform=node --target=node24 --packages=external --outfile=dist/backend.cjs && esbuild src/panel.jsx --bundle --platform=browser --packages=external --outfile=dist/panel.js",
+    "test": "node --test",
+    "lint:forge": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "8.6.0",
+    "@forge/bridge": "7.5.0",
+    "@forge/react": "12.6.1",
+    "@forge/resolver": "2.0.2",
+    "react": "18.3.1"
+  },
+  "devDependencies": {
+    "@forge/cli": "16.1.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
