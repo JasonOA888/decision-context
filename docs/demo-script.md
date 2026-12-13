@@ -3,9 +3,8 @@
 Record the real installed app on a seeded demo site. Use only fictional
 data, hide tabs and credentials, and avoid unlicensed media. Do not describe
 a bonus path as working unless it succeeds on the recording site.
-Before recording, recheck the Teamwork Graph result and the full-brief Rovo
-comment. The latest hosted test showed Jira fallback and did not post the
-comment.
+The full-brief Rovo post worked on PAY-3. The latest hosted panel used Jira
+links when Teamwork Graph was unavailable; show that fallback if it recurs.
 
 | Time | On screen | Narration |
 | --- | --- | --- |

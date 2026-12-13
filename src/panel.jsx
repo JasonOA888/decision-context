@@ -13,7 +13,6 @@ function Brief({ brief }) {
   const unavailable = [
     !sources.jira && 'Jira decision search',
     !sources.confluence && 'Confluence search',
-    !sources.graph && 'Teamwork Graph',
   ].filter(Boolean);
   return (
     <Stack space="space.200">
@@ -44,6 +43,7 @@ function Brief({ brief }) {
         </Stack>
       ))}
       <Heading as="h4">Linked work</Heading>
+      {!sources.graph && <Text>Teamwork Graph is unavailable. Only Jira issue links are shown.</Text>}
       {issue.linkedWork.length === 0 && <Text>No linked work found.</Text>}
       {issue.linkedWork.slice(0, 10).map((item) => (
         <Stack key={item.key} space="space.050">

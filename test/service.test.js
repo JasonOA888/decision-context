@@ -37,12 +37,17 @@ const response = (value, status = 200) => new Response(JSON.stringify(value), { 
 const route = (parts, ...values) => parts.reduce((path, part, index) =>
   path + part + (index < values.length ? encodeURIComponent(values[index]) : ''), '');
 
-function fixture({ graphDenied = false, confluenceDenied = false, linkedWorkDenied = false } = {}) {
+function fixture({ graphDenied = false, confluenceDenied = false, linkedWorkDenied = false, gatewayIssueUrl = false } = {}) {
   const calls = [];
   const user = {
     async requestJira(path, options) {
       calls.push({ path, options });
-      if (path.startsWith('/rest/api/3/issue/PAY-11?')) return response(current);
+      if (path.startsWith('/rest/api/3/issue/PAY-11?')) {
+        return response(gatewayIssueUrl
+          ? { ...current, self: `https://api.atlassian.com/ex/jira/${cloudId}/rest/api/3/issue/101` }
+          : current);
+      }
+      if (path === '/rest/api/3/serverInfo') return response({ baseUrl: origin });
       if (path === '/rest/api/3/myself') return response({ displayName: 'Avery Chen' });
       if (path === '/rest/api/3/issue/PAY-8?fields=summary') return response(prior);
       if (path === '/rest/api/3/issue/PAY-2?fields=summary') {
@@ -149,6 +154,18 @@ test('requires target confirmation and posts a source-linked ADF brief as the cu
     `${origin}/wiki/pages/viewpage.action?pageId=13`, `${origin}/browse/PAY-8`,
     `${origin}/browse/PAY-2`,
   ]);
+});
+
+test('restores Jira decision, linked work, and comment links when the action has only a gateway issue URL', async () => {
+  const { service, calls } = fixture({ gatewayIssueUrl: true });
+  const posted = await service.postBrief('PAY-11', 'PAY-11');
+  const post = calls.find(({ options, path }) => options?.method === 'POST' && path.endsWith('/comment'));
+  const links = JSON.parse(post.options.body).body.content.flatMap(({ content }) =>
+    content.flatMap(({ marks = [] }) => marks.map(({ attrs }) => attrs.href)));
+  assert.ok(links.includes(`${origin}/browse/PAY-8`));
+  assert.ok(links.includes(`${origin}/browse/PAY-2`));
+  assert.ok(links.includes(`${origin}/browse/PAY-8?focusedCommentId=9`));
+  assert.equal(posted.url, `${origin}/browse/PAY-11?focusedCommentId=55`);
 });
 
 test('does not post denied source evidence or linked work the poster cannot read', async () => {

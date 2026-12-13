@@ -16,8 +16,8 @@ submission deadline is December 22, 2026 at 20:00 UTC.
 The hosted panel and Refresh returned Jira and Confluence results in the
 latest check. Teamwork Graph worked in an earlier development-tunnel test,
 but the hosted panel fell back to Jira links in the latest check. Rovo
-Studio's connected-app search worked in an earlier test. The latest Rovo
-agent test did not complete a full-brief post; that still needs a live check.
+Studio's connected-app search worked in an earlier test. The Rovo agent
+[posted the full brief on PAY-3](https://jasonli-codegeist.atlassian.net/browse/PAY-3?focusedCommentId=10003).
 
 ## How it works
 

@@ -66,7 +66,15 @@ export function createService(user, route, context = {}) {
     const raw = await json(await user.requestJira(
       route`/rest/api/3/issue/${key}?fields=${issueFields}`, { headers: accept },
     ));
-    const origin = siteOrigin(context.siteUrl, raw.self);
+    let origin = siteOrigin(context.siteUrl, raw.self);
+    if (!origin) {
+      try {
+        const info = await json(await user.requestJira(route`/rest/api/3/serverInfo`, { headers: accept }));
+        origin = siteOrigin(info.baseUrl);
+      } catch {
+        origin = null;
+      }
+    }
     return normalizeIssue(raw, origin, key);
   }
 
