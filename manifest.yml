@@ -104,8 +104,16 @@ permissions:
 app:
   runtime:
     name: nodejs24.x
+  rovo:
+    tag: decctx
+    description: Find related decisions and linked work before triaging a Jira issue.
+    keywords:
+      - decisions
+      - triage
+      - linked-work
   compatibility:
     jira:
       required: true
     confluence:
       required: false
+  id: ari:cloud:ecosystem::app/ebd17a65-2f2b-4e44-813a-51bf361873c9

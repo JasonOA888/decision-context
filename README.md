@@ -6,9 +6,11 @@ resolved Jira work, and related work from Teamwork Graph, so a triager can
 see what was decided, who owns it, and what to read next without opening a
 pile of tabs.
 
-**Status:** Local prototype, not registered or deployed on Forge. The judge
-installation link and video do not exist yet. The Codegeist 2026 submission
-deadline is December 22, 2026 at 20:00 UTC.
+**Status:** Deployed to Forge development and installed in Jira and Confluence
+on the [Codegeist test site](https://jasonli-codegeist.atlassian.net). Start
+with the seeded [triage issue (PAY-3)](https://jasonli-codegeist.atlassian.net/browse/PAY-3).
+The judge installation link and video do not exist yet. The Codegeist 2026
+submission deadline is December 22, 2026 at 20:00 UTC.
 
 ## How it works
 
@@ -57,8 +59,9 @@ Do this only after the developer account and site access are ready:
 1. [Set up Forge and log in](https://developer.atlassian.com/platform/forge/getting-started/)
    using the app owner's Atlassian developer account and CLI API token. Do not
    commit a token, set it inline in shell history, or include it in a demo.
-2. Run `npm exec -- forge register "Decision Context"` from the project directory; this populates
-   `app.id`. Then run `npm run lint:forge` and `npm exec -- forge deploy`.
+2. The manifest already has the registered `app.id`. Do not register it again
+   unless intentionally creating a separate app. In the project directory,
+   run `npm run lint:forge` and `npm exec -- forge deploy -e development`.
 3. On a test site where you have admin access, run `npm exec -- forge install`
    for Jira first, then for Confluence on the same site. Enable Rovo and allow
    the app's Teamwork Graph Jira work item scope if required. Use the
