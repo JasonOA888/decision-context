@@ -67,8 +67,8 @@ function fixture({ graphDenied = false, confluenceDenied = false } = {}) {
       }
       return response({}, 404);
     },
-    async requestTeamworkGraph(query, variables) {
-      calls.push({ query, variables });
+    async requestTeamworkGraph(query, variables, operationName) {
+      calls.push({ query, variables, operationName });
       if (graphDenied) return response({ errors: [{ message: 'Permission denied' }] });
       return response({ data: { jiraWorkItemHierarchy: { edges: [
         { node: { key: 'PAY-8', title: 'Refund idempotency rollout' } },
@@ -107,6 +107,8 @@ test('builds the brief from permission-scoped Jira, Confluence, and Graph respon
   ]);
   assert.equal(brief.issue.linkedWork[0].relation, 'is blocked by');
   assert.equal(calls.find(({ query }) => query).variables.id, `ari:cloud:jira:${cloudId}:issue/101`);
+  assert.match(calls.find(({ query }) => query).query, /title:\s*summary/);
+  assert.equal(calls.find(({ query }) => query).operationName, 'decisionContext_linkedWork');
   const { jql } = JSON.parse(calls.find(({ path }) => path === '/rest/api/3/search/jql').options.body);
   assert.match(jql, /labels = "webhooks"/);
   assert.doesNotMatch(jql, /labels IS NOT EMPTY/);

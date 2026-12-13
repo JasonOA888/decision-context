@@ -1,13 +1,12 @@
-import api, { route } from '@forge/api';
-import Resolver from '@forge/resolver';
+import { asUser, route } from '@forge/api';
+import { makeResolver } from '@forge/resolver';
 import { createService } from './service.js';
 
-const resolver = new Resolver();
-const service = (context) => createService(api.asUser(), route, context);
+const service = (context) => createService(asUser(), route, context);
 
-resolver.define('getBrief', ({ context }) => service(context).getBrief(context.extension?.issue?.key));
-
-export const handler = resolver.getDefinitions();
+export const handler = makeResolver({
+  getBrief: ({ context }) => service(context).getBrief(context.extension?.issue?.key),
+});
 
 function actionContext(payload, context) {
   return {

@@ -1,13 +1,14 @@
 import { issueKey } from './brief.js';
 
+const operationName = 'decisionContext_linkedWork';
 const hierarchyQuery = `
-  query DecisionContextLinkedWork($id: ID!) {
+  query ${operationName}($id: ID!) {
     jiraWorkItemHierarchy(id: $id, kinds: [PARENT, CHILD, BLOCKS, BLOCKED_BY, LINKED], first: 10) {
       edges {
         node {
           ... on JiraWorkItem {
             key
-            title
+            title: summary
           }
         }
       }
@@ -21,7 +22,7 @@ export async function loadGraphLinks(user, cloudId, issueId) {
 
   const response = await user.requestTeamworkGraph(hierarchyQuery, {
     id: `ari:cloud:jira:${cloudId}:issue/${issueId}`,
-  });
+  }, operationName);
   if (!response.ok) return null;
   const { data, errors } = await response.json();
   if (errors?.length || !Array.isArray(data?.jiraWorkItemHierarchy?.edges)) return null;
