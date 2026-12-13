@@ -6,12 +6,14 @@ resolved Jira work, and related work from Teamwork Graph, so a triager can
 see what was decided, who owns it, and what to read next without opening a
 pile of tabs.
 
-**Status:** Deployed to Forge development and production, with both installed
-in Jira and Confluence on the [Codegeist test site](https://jasonli-codegeist.atlassian.net). Start
-with the seeded [triage issue (PAY-3)](https://jasonli-codegeist.atlassian.net/browse/PAY-3).
-The judge installation link is in the [Devpost draft](docs/devpost-draft.md#try-it);
-a fresh install is pending. The demo video has not been uploaded. The Codegeist 2026
-submission deadline is December 22, 2026 at 20:00 UTC.
+Source code: [JasonOA888/decision-context](https://github.com/JasonOA888/decision-context).
+
+**Status:** Production was freshly installed in Jira and Confluence on the
+[Codegeist test site](https://jasonli-codegeist.atlassian.net) using the
+[judge link](docs/devpost-draft.md#try-it). Start with the seeded
+[triage issue (PAY-3)](https://jasonli-codegeist.atlassian.net/browse/PAY-3).
+The demo video has not been uploaded. The Codegeist 2026 submission deadline
+is December 22, 2026 at 20:00 UTC.
 
 The hosted production panel and Refresh returned Jira and Confluence
 results, plus the PAY-1 blocker from Teamwork Graph, without a tunnel.

@@ -43,11 +43,15 @@ Recheck the demo paths before recording or submitting.
 ## Try it
 
 - Judge installation URL: [Install Decision Context](https://developer.atlassian.com/console/install/ebd17a65-2f2b-4e44-813a-51bf361873c9?signature=AYABeMwg9uJb%2BDZT9xTI04MMxbMAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBfIqWLjBHwk%2BCPZGulhoIswAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDDnikCw65UzudePhAgIBEIA71pOePa5IhLTNJ385ti%2BdGHSaNlwoVjZtXJcus9rw3N1GnSEFqQPMsCa5ZPkx0xNZkCOiQMPa1a0qQwoAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEsEv2S%2FjOTwKZvphzmHRSDAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMwqSlvCJH4wmM90akAgEQgDudb%2FYJFHov%2B4KpNQsjRM5Gt5Bbsj0nAlFnOkOZnwvEXo%2B8W%2B0FhMoxCkQpsEkUxQRZGR8%2B4t33dvQevQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd%2BIcuGaFko7eTEM76rg51AAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy0M9dOrXB3sgIBqiMCARCAOzfDpwfjgzs9AaKZX7nQ3H1Smji1ICkKM0QUTtPppoXY7ztxu6AVfPih6bj8QfjyyCpRejNfdTmM6NkDAgAAAAAMAAAQAAAAAAAAAAAAAAAAAMQwSfJAaVqCQYcU6%2BkE%2Bsr%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIVHmWy2ZwOU%2B%2BogoTmTOZcVNCshs%2BjyJrHXEsur3kq%2Fpq7awAOvUhA%2BAklOv%2F6MR%2BXOeOLguZB0BAsLuxHZP1Myt4%3D&product=jira&product=confluence)
-- Testing instructions: [README testing guide](https://github.com/JasonOA888/decision-context#what-id-check-first) (pending publication)
+- Testing instructions: [README testing guide](https://github.com/JasonOA888/decision-context#what-id-check-first)
 - Public YouTube demo (under five minutes): **[insert URL]**
-- Project source: [Decision Context on GitHub](https://github.com/JasonOA888/decision-context) (pending publication)
+- Project source: [Decision Context on GitHub](https://github.com/JasonOA888/decision-context)
 
 ### What I'd check first
+
+Open the judge link as a site admin, choose **Get app**, select your site,
+include Confluence, and click **Install**. A fresh production install
+through this flow succeeded for Jira and Confluence on the demo site.
 
 Seed the demo issue and open the Decision Context panel. Click **Refresh**,
 open the Jira and Confluence citations, and look for the **Teamwork Graph**
