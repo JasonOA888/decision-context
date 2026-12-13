@@ -13,10 +13,9 @@ The judge installation link is in the [Devpost draft](docs/devpost-draft.md#try-
 a fresh install is pending. The demo video has not been uploaded. The Codegeist 2026
 submission deadline is December 22, 2026 at 20:00 UTC.
 
-The hosted panel and Refresh returned Jira and Confluence results in the
-latest check. Teamwork Graph worked in an earlier development-tunnel test,
-but the hosted panel fell back to Jira links in the latest check. Rovo
-Studio's connected-app search worked in an earlier test. The Rovo agent
+The hosted production panel and Refresh returned Jira and Confluence
+results, plus the PAY-1 blocker from Teamwork Graph, without a tunnel.
+Rovo Studio's connected-app search worked in an earlier test. The Rovo agent
 [posted the full brief on PAY-3](https://jasonli-codegeist.atlassian.net/browse/PAY-3?focusedCommentId=10003).
 
 ## How it works

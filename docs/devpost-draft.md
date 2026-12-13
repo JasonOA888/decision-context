@@ -33,9 +33,9 @@ app rebuilds the brief using the posting user's access and puts the decision
 titles and links, owners, linked work, and prior-comment links in Jira.
 The comment names the poster and does not quote Confluence page text.
 
-**Verification before submission:** The hosted panel and Refresh worked.
-Teamwork Graph worked in an earlier development-tunnel test; the latest
-hosted panel fell back to Jira links. Rovo Studio connected-app search
+**Verification before submission:** The hosted production panel and Refresh
+worked, including the PAY-1 blocker from Teamwork Graph without a tunnel.
+Rovo Studio connected-app search
 worked in an earlier test. The Rovo agent posted the full brief on PAY-3,
 and we verified the Jira and Confluence links and the prior-comment pointer.
 Recheck the demo paths before recording or submitting.

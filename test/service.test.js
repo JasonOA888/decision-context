@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { adfText, issueKey, rankDecisions } from '../src/brief.js';
 import { createService } from '../src/service.js';
+import { loadGraphLinks } from '../src/teamwork-graph.js';
 
 const origin = 'https://example.atlassian.net';
 const cloudId = '13c6457e-69c5-4ad4-880a-dbdd77ef39f2';
@@ -118,18 +119,35 @@ test('builds the brief from permission-scoped Jira, Confluence, and Graph respon
   assert.equal(brief.issue.linkedWork[0].relation, 'is blocked by');
   assert.equal(calls.find(({ query }) => query).variables.id, `ari:cloud:jira:${cloudId}:issue/101`);
   assert.match(calls.find(({ query }) => query).query, /title:\s*summary/);
+  assert.match(calls.find(({ query }) => query).query, /jiraWorkItemHierarchy\(id: \$id, first: 10\)/);
   assert.equal(calls.find(({ query }) => query).operationName, 'decisionContext_linkedWork');
   const { jql } = JSON.parse(calls.find(({ path }) => path === '/rest/api/3/search/jql').options.body);
   assert.match(jql, /labels = "webhooks"/);
   assert.doesNotMatch(jql, /labels IS NOT EMPTY/);
 });
 
-test('continues with Jira when Confluence search and Graph are denied', async () => {
+test('continues with Jira when Confluence search and Graph are denied', async (t) => {
+  const log = t.mock.method(console, 'error', () => {});
   const { service } = fixture({ graphDenied: true, confluenceDenied: true });
   const brief = await service.getBrief('PAY-11');
   assert.deepEqual(brief.sources, { jira: true, confluence: false, graph: false });
   assert.deepEqual(brief.decisions.map(({ id }) => id), ['jira:PAY-8']);
   assert.deepEqual(brief.issue.linkedWork.map(({ source }) => source), ['Jira']);
+  assert.equal(JSON.parse(log.mock.calls[0].arguments[1]).status, 200);
+});
+
+test('logs the Graph HTTP status, correlation IDs, and complete GraphQL errors', async (t) => {
+  const log = t.mock.method(console, 'error', () => {});
+  const errors = [{ message: 'Forbidden', path: ['jiraWorkItemHierarchy'], extensions: { code: 'FORBIDDEN' } }];
+  const user = {
+    requestTeamworkGraph: async () => new Response(JSON.stringify({ errors }), {
+      status: 403, headers: { 'x-request-id': 'request-1', 'atl-traceid': 'trace-1' },
+    }),
+  };
+  assert.equal(await loadGraphLinks(user, cloudId, '101'), null);
+  assert.deepEqual(JSON.parse(log.mock.calls[0].arguments[1]), {
+    status: 403, traceId: 'trace-1', requestId: 'request-1', errors, message: null,
+  });
 });
 
 test('requires target confirmation and posts a source-linked ADF brief as the current user', async () => {
