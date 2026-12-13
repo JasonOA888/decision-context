@@ -6,10 +6,11 @@ resolved Jira work, and related work from Teamwork Graph, so a triager can
 see what was decided, who owns it, and what to read next without opening a
 pile of tabs.
 
-**Status:** Deployed to Forge development and installed in Jira and Confluence
-on the [Codegeist test site](https://jasonli-codegeist.atlassian.net). Start
+**Status:** Deployed to Forge development and production, with both installed
+in Jira and Confluence on the [Codegeist test site](https://jasonli-codegeist.atlassian.net). Start
 with the seeded [triage issue (PAY-3)](https://jasonli-codegeist.atlassian.net/browse/PAY-3).
-The judge installation link and video do not exist yet. The Codegeist 2026
+The judge installation link is pending the required distribution details, and
+the demo video has not been uploaded. The Codegeist 2026
 submission deadline is December 22, 2026 at 20:00 UTC.
 
 ## How it works
@@ -73,7 +74,8 @@ Do this only after the developer account and site access are ready:
 
 ## Judge walkthrough
 
-1. **Installation link:** Pending production deployment and sharing setup.
+1. **Installation link:** Pending sharing setup. Forge requires a public
+   vendor name, support contact, and privacy policy URL before generating the link.
    As a site admin, open the link, choose your Jira site, then connect
    Confluence to the same installation from the sharing flow or **Manage
    apps**. Accept the declared scopes. Use a Jira site with Rovo enabled for
