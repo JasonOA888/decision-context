@@ -190,12 +190,26 @@ export function createService(user, route, context = {}) {
     if (!issueKey(key) || issueKey(key) !== issueKey(confirmation)) {
       throw new Error('The confirmed issue key must match the target issue key.');
     }
-    const issue = await readIssue(key);
+    const [brief, profile] = await Promise.all([
+      getBrief(key),
+      user.requestJira(route`/rest/api/3/myself`, { headers: accept }).then(json),
+    ]);
+    const poster = profile.displayName?.trim();
+    if (!poster) throw new Error('Could not identify the Jira user posting the brief.');
+    const { issue } = brief;
+    const visibleWork = await Promise.allSettled(issue.linkedWork.slice(0, 10).map(async (item) => {
+      const raw = await json(await user.requestJira(
+        route`/rest/api/3/issue/${item.key}?fields=summary`, { headers: accept },
+      ));
+      if (issueKey(raw.key) !== item.key) return null;
+      return { ...item, title: raw.fields?.summary };
+    }));
+    issue.linkedWork = visibleWork.flatMap(({ value }) => value ? [value] : []);
     const comment = await json(await user.requestJira(route`/rest/api/3/issue/${issue.key}/comment`, {
-      method: 'POST', headers: jsonHeaders, body: JSON.stringify({ body: commentDocument(issue) }),
+      method: 'POST', headers: jsonHeaders, body: JSON.stringify({ body: commentDocument(brief, poster) }),
     }));
     const url = issue.url && /^\d+$/.test(comment.id) ? `${issue.url}?focusedCommentId=${comment.id}` : issue.url;
-    return { issueKey: issue.key, url, message: 'Posted the issue-only triage brief.' };
+    return { issueKey: issue.key, url, message: 'Posted the Decision Context triage brief.' };
   }
 
   return { readIssue, getBrief, postBrief };

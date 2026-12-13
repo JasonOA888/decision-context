@@ -9,9 +9,15 @@ pile of tabs.
 **Status:** Deployed to Forge development and production, with both installed
 in Jira and Confluence on the [Codegeist test site](https://jasonli-codegeist.atlassian.net). Start
 with the seeded [triage issue (PAY-3)](https://jasonli-codegeist.atlassian.net/browse/PAY-3).
-The judge installation link is pending the required distribution details, and
-the demo video has not been uploaded. The Codegeist 2026
+The judge installation link is in the [Devpost draft](docs/devpost-draft.md#try-it);
+a fresh install is pending. The demo video has not been uploaded. The Codegeist 2026
 submission deadline is December 22, 2026 at 20:00 UTC.
+
+The hosted panel and Refresh returned Jira and Confluence results in the
+latest check. Teamwork Graph worked in an earlier development-tunnel test,
+but the hosted panel fell back to Jira links in the latest check. Rovo
+Studio's connected-app search worked in an earlier test. The latest Rovo
+agent test did not complete a full-brief post; that still needs a live check.
 
 ## How it works
 
@@ -32,10 +38,10 @@ submission deadline is December 22, 2026 at 20:00 UTC.
   and the panel names the unavailable source.
 - **Rovo agent and MCP:** Both expose the same issue lookup, decision search,
   and confirmed comment action. Tools run as the invoking user; the app
-  doesn't copy source text, links, owner names, or other cross-resource
-  evidence into a Jira comment. The shareable comment is an issue-only
-  triage brief with a pointer to the per-viewer panel. Nothing is posted on
-  issue creation; open the panel or ask the agent during triage.
+  recomputes the brief from that user's permissions before posting. The
+  comment shares decision titles and links, owners, linked work, and prior
+  comment links with readers of the Jira issue, without quoting source text.
+  Nothing is posted automatically. See the [privacy notice](PRIVACY.md).
 
 ## Local development
 
@@ -72,10 +78,9 @@ Do this only after the developer account and site access are ready:
    copy the installation URL, and test it as a non-contributor site admin.
    Replace the placeholder in the [Devpost draft](docs/devpost-draft.md).
 
-## Judge walkthrough
+## What I'd check first
 
-1. **Installation link:** Pending sharing setup. Forge requires a public
-   vendor name, support contact, and privacy policy URL before generating the link.
+1. **Installation link:** See the [Devpost draft](docs/devpost-draft.md#try-it).
    As a site admin, open the link, choose your Jira site, then connect
    Confluence to the same installation from the sharing flow or **Manage
    apps**. Accept the declared scopes. Use a Jira site with Rovo enabled for
@@ -86,15 +91,16 @@ Do this only after the developer account and site access are ready:
    matched. Click **Refresh** and open the source links.
 3. Verify that **Linked work** includes an entry marked **Teamwork Graph**.
    A fallback Jira link alone isn't evidence that the graph call worked.
-4. Ask the **Decision Context** agent `Brief me on the decisions behind PAY-11`
-   (use your actual issue key). Check the citations. Ask it to post the
-   shareable brief, confirm the exact key, and verify the comment on that issue.
-5. For the MCP check, have a site or org admin enable the read tools for this
-   installation in **Atlassian Administration → Apps → Sites → your site →
-   Connected apps**. Then connect a supported MCP client over HTTP to
-   `https://mcp.atlassian.com/forge/<appId>` using the deployed app ID, authorize
-   as a test user, and call **Get Jira issue context** or **Search related
-   decisions** with the same key. See the
+4. In **Ask Rovo**, choose **Decision Context** and ask for earlier decisions
+   using the seeded issue key. Check the citations. On fictional data, ask it
+   to post the brief, confirm the exact key and approve the action. In Jira,
+   verify the decision titles, owners, linked work, prior-comment links, and
+   attribution line. The comment should not quote Confluence page text.
+5. In **Rovo Studio**, start a draft agent, then choose **Add tools →
+   Connected apps → Decision Context → Search related decisions**. Click
+   **Test** and ask the draft to run the tool on the seeded issue. Check that
+   the tool is invoked and returns both decisions and linked work. External
+   MCP over OAuth is disabled on the demo site. See the
    [Forge MCP walkthrough](https://developer.atlassian.com/platform/forge/build-a-hello-world-rovo-mcp/).
 
 ## Codegeist category and Forge usage
@@ -109,3 +115,7 @@ the deployed demo should prove each feature. No Marketplace bonus is planned.
 
 [Demo script](docs/demo-script.md) · [Seed data](docs/demo-seed.md) ·
 [Devpost draft](docs/devpost-draft.md) · [Official rules](https://codegeist2026.devpost.com/rules)
+
+## License
+
+[MIT](LICENSE)
