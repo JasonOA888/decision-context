@@ -1,7 +1,7 @@
-# Decision Context — Devpost draft
+# Decision Context — Devpost review copy
 
-Draft only. Before publication, review the code and claims with Jason, replace
-all placeholders, and keep only the bonus claims backed by the deployed demo.
+Prepared for Jason's review. The demo video is recorded but not uploaded.
+Add its public URL only after Jason approves publication.
 
 **Tagline:** See what was decided before you triage a Jira issue.
 
@@ -10,35 +10,74 @@ all placeholders, and keep only the bonus claims backed by the deployed demo.
 **Bonus prizes targeted:** Best Agents – Rovo/Assignable agents; Best app
 with Atlassian MCP; Best apps with Teamwork Graph integration.
 
+## Inspiration
+
+When a new Jira issue revisits an old decision, the people triaging it
+often have to reconstruct the story from closed issues, comments, and
+Confluence pages. In our demo, a webhook retry can cause a duplicate
+refund, but the team has already decided how to make retries safe.
+We wanted the next person to find that decision before proposing a new one.
+
 ## What it does
 
-A new Jira issue often revisits an old decision, but the reason behind it
-may live in a Confluence page or a closed issue. Decision Context pulls that
-history into the Jira issue view. Open the panel to see the highest-signal
-matches, who owns them, why they matched, and links to the original sources.
-Refresh to check for new evidence.
+Decision Context puts a source-linked brief in the Jira issue view. It
+surfaces relevant Confluence decisions and resolved Jira work, names owners
+or assignees when available, explains why results matched, and shows linked
+work. Click **Refresh** to rebuild the brief as the current viewer.
 
-## How it meets the technology requirement
+The Rovo agent can explain the brief and, after explicit confirmation, post
+it as a Jira comment. The app rebuilds the brief using the poster's access.
+The comment contains decision titles and links, owners, linked work,
+prior-comment pointers, and attribution. It does not copy the body text
+of Confluence pages or earlier Jira comments.
 
-Decision Context is a Forge app with a native Jira issue panel, hosted
-resolver, and Rovo agent. The backend searches Jira and Confluence with the
-viewer's permissions. It ranks candidates using links, labels, and keywords.
-It calls Teamwork Graph for related Jira work. The Forge `rovo:mcp` module
-exposes its actions as connected-app tools in Rovo Studio; we tested the
-read-only decision search from a separate draft agent. External MCP over
-OAuth is not enabled on the demo site.
+## How we built it
 
-The Rovo agent explains the brief and can post it after confirmation. The
-app rebuilds the brief using the posting user's access and puts the decision
-titles and links, owners, linked work, and prior-comment links in Jira.
-The comment names the poster and does not quote Confluence page text.
+The app runs on Atlassian Forge. A native UI Kit issue panel, a Rovo agent,
+and Forge actions share a backend that calls Jira and Confluence as the
+invoking user. It ranks related work using issue links, labels, and text
+matches. A Teamwork Graph curated query adds connected Jira work, and the
+panel falls back to Jira links if Graph is unavailable. A Forge
+`rovo:mcp` module exposes the decision search as a connected-app tool in
+Rovo Studio. External MCP over OAuth is disabled on the demo site.
 
-**Verification before submission:** The hosted production panel and Refresh
-worked, including the PAY-1 blocker from Teamwork Graph without a tunnel.
-Rovo Studio connected-app search
-worked in an earlier test. The Rovo agent posted the full brief on PAY-3,
-and we verified the Jira and Confluence links and the prior-comment pointer.
-Recheck the demo paths before recording or submitting.
+## Challenges
+
+Teamwork Graph worked in the development tunnel but failed in hosted
+production. Production logs pointed to the optional relationship-kind
+filter in the Graph query. Omitting that filter kept the documented
+relationship kinds and restored results on the hosted panel.
+
+We also had to distinguish links people can open in their browser from API
+gateway URLs. The backend now resolves the Jira site URL before building
+source links. Tests cover permission filtering, link generation, and the
+Jira fallback.
+
+## Accomplishments
+
+- Verified a fresh judge-link installation for Jira and Confluence.
+- Refreshed the hosted PAY-3 brief and saw PAY-1 labeled as a Teamwork Graph blocker.
+- Posted a full brief from Rovo and verified its links and attribution in Jira.
+- Discovered and invoked **Search related decisions** from a separate Rovo Studio draft agent.
+
+## What we learned
+
+A source-linked summary is most useful when people can verify where every
+claim came from. It also helps to separate read and write paths: reading
+the brief is permission-scoped, while sharing it to the issue is an
+explicit action. Finally, a successful tunnel test is not a substitute for
+testing a fresh installation against the hosted production runtime.
+
+## What's next
+
+Test with larger decision libraries and more varied permissions, improve
+relevance when labels are sparse, and make it easier for triagers to
+flag a missed or outdated decision.
+
+## Built with
+
+Atlassian Forge, Forge UI Kit, Jira, Confluence, Rovo agents and actions,
+Teamwork Graph, Forge MCP modules, JavaScript, React, and Node.js.
 
 ## Try it
 

@@ -1,0 +1,119 @@
+1
+00:00:00,000 --> 00:00:09,000
+Decision Context brings past decisions into Jira,
+before a team starts solving the same problem again.
+
+2
+00:00:09,000 --> 00:00:18,000
+On PAY-3, a payments team needs to prevent
+duplicate refunds when a webhook retries.
+
+3
+00:00:18,000 --> 00:00:27,000
+The decision already exists. The rationale is in Confluence;
+the implementation and follow-up work are in Jira.
+
+4
+00:00:27,000 --> 00:00:36,000
+Open Decision Context from the issue. Its Forge panel brings
+relevant Jira work and Confluence decisions into one brief.
+
+5
+00:00:36,000 --> 00:00:45,000
+PAY-2 is a resolved Jira issue. The brief names the assignee,
+explains the match, and links to a prior Jira comment.
+
+6
+00:00:45,000 --> 00:00:54,000
+The Confluence decision has its own source link and owner.
+Click Refresh to rebuild the brief as the current viewer.
+
+7
+00:00:54,000 --> 00:01:03,000
+Open the Confluence decision to check the original rationale:
+reuse the same idempotency key for retries.
+
+8
+00:01:03,000 --> 00:01:12,000
+If the ledger already has a refund for that key,
+return the existing result instead of creating another one.
+
+9
+00:01:12,000 --> 00:01:21,000
+Back in Jira, Linked work keeps the known Jira relationships
+and adds results from Teamwork Graph.
+
+10
+00:01:21,000 --> 00:01:30,000
+PAY-1, the payment ledger lookup, is marked as a blocker
+from Teamwork Graph on the hosted production panel.
+
+11
+00:01:30,000 --> 00:01:39,000
+The same evidence is available in Rovo.
+On PAY-3, ask the Decision Context agent for a brief.
+
+12
+00:01:39,000 --> 00:01:48,000
+The agent brings back related decisions, owners,
+and source links so the triager can check the evidence.
+
+13
+00:01:48,000 --> 00:01:57,000
+For the write action, Rovo asks you to review the exact
+issue key before it posts anything to Jira.
+
+14
+00:01:57,000 --> 00:02:06,000
+After approval, Forge rebuilds the brief using the
+posting user's permissions and writes it to PAY-3.
+
+15
+00:02:06,000 --> 00:02:15,000
+The Jira comment includes decision links, owners,
+related work, and a pointer to the earlier comment.
+
+16
+00:02:15,000 --> 00:02:24,000
+It names the poster and points back to the full panel.
+It does not quote Confluence or earlier Jira comments.
+
+17
+00:02:24,000 --> 00:02:33,000
+In Rovo Studio, another agent can discover
+Search related decisions as a connected-app tool.
+
+18
+00:02:33,000 --> 00:02:42,000
+The Forge MCP module exposes the tool. We tested the read
+action in a separate draft agent on the same issue.
+
+19
+00:02:42,000 --> 00:02:51,000
+The test returned source-linked decisions.
+External MCP over OAuth was not enabled for this demo.
+
+20
+00:02:51,000 --> 00:03:00,000
+To try it, open the judge installation link
+and choose Get app as a site administrator.
+
+21
+00:03:00,000 --> 00:03:09,000
+Select a site and include Confluence alongside Jira.
+We verified a fresh install for both products.
+
+22
+00:03:09,000 --> 00:03:18,000
+Open the seeded issue after installation and click Refresh.
+The production panel works without a development tunnel.
+
+23
+00:03:18,000 --> 00:03:27,000
+Decision Context runs on Forge. The source, privacy policy,
+and judge instructions are in the public repository.
+
+24
+00:03:27,000 --> 00:03:36,000
+See what was decided, who owns it,
+and which source to read before you triage.
